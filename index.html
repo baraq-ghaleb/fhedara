@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrivAI: AI on sensitive data without handing it over</title>
+<meta name="description" content="PrivAI combines federated learning and homomorphic encryption for organisations that cannot share raw data.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--panel:#fff;--ink:#14213d;--soft:#4a5573;--line:#c5cde0;--blue:#2b44d6;--on-blue:#fff;--seal:#ffd45c;--on-seal:#231a00}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1626;--panel:#182138;--ink:#e8ecf7;--soft:#aab4d0;--line:#35415f;--blue:#9aabff;--on-blue:#0f1626;--seal:#e9bd45;--on-seal:#231a00}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+.wrap{max-width:62rem;margin:auto;padding:0 1.25rem}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding-top:1.25rem;padding-bottom:1.25rem}
+header strong{font-size:1.3rem;font-weight:800}
+nav a{margin-right:1.25rem;color:var(--ink);text-decoration:none}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.03em;max-width:15ch;margin:3.5rem 0 1.25rem;font-weight:800}
+h2{font-size:1.8rem;line-height:1.2;margin:0 0 1rem}
+h3{font-size:1.1rem;margin:0 0 .25rem}
+p{max-width:62ch;margin:0 0 1rem}
+.lead{font-size:1.25rem;color:var(--soft)}
+.button{display:inline-block;background:var(--blue);color:var(--on-blue);padding:.8rem 1.3rem;border-radius:4px;text-decoration:none;font-weight:600;margin-top:.5rem}
+section{padding-top:4.5rem}
+.flow{list-style:none;padding:0;margin:2rem 0 1rem;border-top:2px solid var(--ink)}
+.flow li{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.flow li>div{padding:1.25rem}
+.flow li>div+div{border-left:2px dashed var(--line)}
+.flow .on{background:var(--panel)}
+code{display:inline-block;font:.95rem ui-monospace,Menlo,Consolas,monospace;padding:.15rem .5rem;border:1px solid var(--line);border-radius:3px}
+code.sealed{background:var(--seal);border-color:var(--seal);color:var(--on-seal)}
+.note{font-size:.9rem;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem}
+.cols>div{border-top:2px solid var(--ink);padding-top:1rem}
+footer{margin-top:5rem;border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--soft);font-size:.95rem}
+@media (max-width:36rem){.flow li{grid-template-columns:1fr}.flow li>div:empty{display:none}.flow li>div+div{border-left:0}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <strong>PrivAI</strong>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#status">Progress</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main class="wrap">
+  <h1>AI on sensitive data, without handing it over</h1>
+  <p class="lead">PrivAI combines federated learning with homomorphic encryption, for organisations that need to work together but cannot share raw data.</p>
+  <a class="button" href="#contact">Discuss a test</a>
+
+  <section id="how">
+    <h2>An encrypted prediction</h2>
+    <p>A model publisher supplies a numerical model to an evaluation service. Another organisation can then request a prediction without showing the service its input.</p>
+    <ol class="flow">
+      <li>
+        <div class="on"><h3>1. Encrypt at your site</h3><p><code>58, 132, 7.4</code> becomes <code class="sealed">9f3a c1e8 7b02</code></p></div>
+        <div></div>
+      </li>
+      <li>
+        <div></div>
+        <div class="on"><h3>2. Compute at the evaluation service</h3><p>The model runs on <code class="sealed">9f3a c1e8 7b02</code> and returns <code class="sealed">d41b 06af 2c95</code></p></div>
+      </li>
+      <li>
+        <div class="on"><h3>3. Decrypt at your site</h3><p><code class="sealed">d41b 06af 2c95</code> becomes <code>0.82</code></p></div>
+        <div></div>
+      </li>
+    </ol>
+    <p class="note">Values are illustrative. The decryption key stays with the requesting organisation.</p>
+  </section>
+
+  <section>
+    <h2>Training across organisations</h2>
+    <p>We are also building federated training. Each participant trains on its own data, where that data already sits, and model updates are combined under encryption to produce a shared model.</p>
+  </section>
+
+  <section id="status">
+    <h2>Where we are</h2>
+    <div class="cols">
+      <div><h3>Shown so far</h3><p>Encrypted prediction using OpenFHE, on a single machine.</p></div>
+      <div><h3>Next</h3><p>A test between two independently operated trusted research environments, using synthetic data only.</p><p><a href="https://github.com/DAREUK/tetres/issues/78">Read the test proposal</a></p></div>
+      <div><h3>In development</h3><p>Onboarding and federated training for data owners and model developers.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Work with us</h2>
+    <p>We would like to hear from operators of trusted research environments, and from organisations holding data they cannot pool.</p>
+    <!-- Replace both copies of the address below before publishing -->
+    <a class="button" href="mailto:your.email@example.org">Email your.email@example.org</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>PrivAI is a spin-out in development at Edinburgh Napier University, led by Dr Baraq Ghaleb and supported through Innovate UK’s CyberASAP Year 10 programme.</p>
+</footer>
+</body>
+</html>
