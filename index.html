@@ -7,277 +7,347 @@
 <meta name="description" content="fhedara lets organizations run AI and analytics on encrypted, distributed, or regulated data — without decrypting it, centralizing it, or exposing it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230A0E1A'/><text x='16' y='22' font-family='monospace' font-size='16' fill='%2338E8FF' text-anchor='middle'>f</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d9488'/><text x='16' y='22' font-family='monospace' font-size='16' fill='%23fff' text-anchor='middle'>f</text></svg>">
 </head>
 <body>
 
-<!-- NAV -->
+<!-- ============ NAV ============ -->
 <header class="nav">
   <div class="nav-in">
-    <a href="index.html" class="logo">fhe<span>dara</span></a>
+    <a href="#" class="logo">fhe<span>dara</span></a>
     <nav class="nav-links">
-      <a href="#solutions">Solutions</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#use-cases">Use cases</a>
-      <a href="#security">Security</a>
-      <a href="#company">Company</a>
-      <a href="contact.html" class="btn btn-primary btn-sm">Book a demo</a>
+      <a href="#platform">Platform</a>
+      <a href="#features">Features</a>
+      <a href="#ai">AI</a>
+      <a href="#maas">Model-as-a-Service</a>
+      <a href="#commitment">Why fhedara</a>
+      <a href="#demo" class="btn btn-primary btn-sm">Request a demo</a>
     </nav>
     <button class="nav-toggle" aria-label="Menu">☰</button>
   </div>
 </header>
 
-<!-- HERO -->
+<!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <span class="eyebrow">Privacy-preserving compute</span>
-      <h1>Unlock AI on data you can't <em>access</em>, <em>move</em>, or <em>share</em>.</h1>
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-shape-2"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <span class="label">Drive secure innovation</span>
+      <h1>Share your insight,<br>not your <em>data</em></h1>
       <p class="lead">fhedara lets organizations run AI and analytics on encrypted, distributed, or regulated data — without decrypting it, centralizing it, or exposing it.</p>
-      <div class="hero-cta">
-        <a href="contact.html" class="btn btn-primary">Book a technical demo</a>
-        <a href="#how" class="btn btn-ghost">Read the architecture brief</a>
-      </div>
-      <div class="trust-line">
-        <span>LATTICE-BASED FHE</span>
-        <span>·</span>
-        <span>VPC / ON-PREM / AIR-GAPPED</span>
-        <span>·</span>
-        <span>NO PLAINTEXT AT REST OR IN USE</span>
-      </div>
+      <a href="#demo" class="btn btn-primary">Request a demo</a>
     </div>
-
-    <div class="widget">
-      <div class="widget-bar">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="widget-label" id="widgetLabel">encrypted payload</span>
-      </div>
-      <div class="widget-body">
-        <div id="dataField"></div>
-      </div>
-      <div class="widget-foot">
-        <div class="toggle">
-          <button data-mode="cipher" class="active">Ciphertext</button>
-          <button data-mode="plain">Plaintext</button>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-head">
+          <span class="hero-card-dot"></span>
+          <span class="hero-card-title">Encrypted inference · live</span>
         </div>
-        <span class="result">✓ inference complete</span>
+        <div class="hero-metric">0</div>
+        <div class="hero-metric-sub">bytes of plaintext exposed</div>
+        <div class="hero-bars">
+          <div class="hero-bar" style="height:35%"></div>
+          <div class="hero-bar" style="height:52%"></div>
+          <div class="hero-bar" style="height:44%"></div>
+          <div class="hero-bar" style="height:68%"></div>
+          <div class="hero-bar active" style="height:82%"></div>
+          <div class="hero-bar" style="height:58%"></div>
+          <div class="hero-bar active" style="height:70%"></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TRUST BAR -->
-<div class="trustbar">
-  <div class="container trustbar-in">
-    <span>Deploy in your VPC</span>
-    <span>On-prem</span>
-    <span>Air-gapped</span>
-    <span>Keys stay with the data owner</span>
-    <span>No trusted third party</span>
-  </div>
-</div>
-
-<!-- PROBLEM -->
-<section class="section">
+<!-- ============ PLATFORM ============ -->
+<section class="section platform" id="platform">
   <div class="container">
-    <span class="eyebrow reveal">The problem</span>
-    <h2 class="reveal" style="font-size:clamp(1.6rem,3.2vw,2.3rem);max-width:18ch">Your most valuable data is the data you can't use.</h2>
-    <div class="grid grid-4 reveal" style="margin-top:44px">
-      <div class="card">
-        <span class="num">01</span>
-        <h3>Regulated</h3>
-        <p>GDPR, HIPAA, financial secrecy — it can't leave the boundary.</p>
+    <div class="platform-grid">
+      <div class="platform-visual reveal">
+        <div class="dash-head">
+          <span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-dot"></span>
+          <span class="dash-title">fhedara console</span>
+        </div>
+        <div class="dash-rows">
+          <div class="dash-row">
+            <div class="dash-icon">🔐</div>
+            <div class="dash-row-text">
+              <div class="dash-row-title">Patient cohort · encrypted</div>
+              <div class="dash-row-sub">Hospital A · 12,400 records</div>
+            </div>
+            <span class="dash-status">SEALED</span>
+          </div>
+          <div class="dash-row">
+            <div class="dash-icon">⚙️</div>
+            <div class="dash-row-text">
+              <div class="dash-row-title">Risk model · running</div>
+              <div class="dash-row-sub">Ciphertext inference</div>
+            </div>
+            <span class="dash-status">COMPUTING</span>
+          </div>
+          <div class="dash-row">
+            <div class="dash-icon">✓</div>
+            <div class="dash-row-text">
+              <div class="dash-row-title">Aggregate result</div>
+              <div class="dash-row-sub">Decrypted by data owner only</div>
+            </div>
+            <span class="dash-status">DONE</span>
+          </div>
+          <div class="dash-row">
+            <div class="dash-icon">🔑</div>
+            <div class="dash-row-text">
+              <div class="dash-row-title">Key custody</div>
+              <div class="dash-row-sub">Owner-held · never centralized</div>
+            </div>
+            <span class="dash-status">SECURE</span>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <span class="num">02</span>
-        <h3>Distributed</h3>
-        <p>It lives across parties who won't share plaintext.</p>
-      </div>
-      <div class="card">
-        <span class="num">03</span>
-        <h3>Contractually locked</h3>
-        <p>Partner agreements forbid centralization.</p>
-      </div>
-      <div class="card">
-        <span class="num">04</span>
-        <h3>Jurisdictionally stuck</h3>
-        <p>Cross-border movement is illegal or impractical.</p>
+
+      <div class="platform-content reveal">
+        <span class="label">The federated data space</span>
+        <h2>fhedara, the new<br><em>federated compute space</em></h2>
+        <p class="lead">Discover a secure collaboration platform for healthcare institutions, financial networks, biopharma, and researchers. Sensitive data can be used while preserving privacy and compliance with international regulations.</p>
+
+        <h3>Why a federated compute space?</h3>
+        <div class="advantages">
+          <div class="adv">
+            <div class="adv-picto">◎</div>
+            <div class="adv-text"><strong>Multi-centric studies</strong> — run analyses across institutions without centralizing records.</div>
+          </div>
+          <div class="adv">
+            <div class="adv-picto">◈</div>
+            <div class="adv-text"><strong>Validation of AI models</strong> on sensitive data you can't see.</div>
+          </div>
+          <div class="adv">
+            <div class="adv-picto">◇</div>
+            <div class="adv-text"><strong>Epidemiology and pharmacovigilance</strong> research across jurisdictions.</div>
+          </div>
+          <div class="adv">
+            <div class="adv-picto">▣</div>
+            <div class="adv-text">Automated and dynamic <strong>feasibility studies</strong>.</div>
+          </div>
+        </div>
+        <a href="#demo" class="btn btn-primary">Request a demo</a>
       </div>
     </div>
-    <p class="lead reveal" style="margin-top:36px">Today you choose between compliance and insight. <strong style="color:var(--text)">fhedara removes the trade-off.</strong></p>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="section" id="how">
+<!-- ============ FEATURES ============ -->
+<section class="section features" id="features">
   <div class="container">
-    <span class="eyebrow reveal">How it works</span>
-    <h2 class="reveal" style="font-size:clamp(1.6rem,3.2vw,2.3rem)">Three steps. Zero exposure.</h2>
-    <div class="steps reveal">
-      <div class="step">
-        <span class="step-n">STEP 01</span>
-        <h3>Encrypt</h3>
-        <p>The data owner encrypts with their own key. Plaintext never leaves their control.</p>
+    <div class="features-head reveal">
+      <span class="label">Advanced features</span>
+      <h2>Unlock the full value<br>of your data <em>securely</em></h2>
+      <p class="lead">Access a comprehensive platform that integrates qualification, structuring, and analysis — all backed by advanced cryptography and AI technologies.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="fcard reveal">
+        <div class="fcard-arrow">↗</div>
+        <h3>Data Interoperability</h3>
+        <ul>
+          <li><strong>Multiple data sources:</strong> Databases (SQL, SPARQL), file-based (CSV, DICOM), or API-based (FHIR, Elastic, custom).</li>
+          <li><strong>Multiple data models:</strong> OMOP, Graph, RDF.</li>
+          <li><strong>Advanced pre-processing:</strong> automated transformation and bring-your-own algorithms (Python).</li>
+          <li><strong>Data structuring:</strong> semi-automated harmonization pipelines enabled by lightweight language models.</li>
+        </ul>
       </div>
-      <div class="step">
-        <span class="step-n">STEP 02</span>
-        <h3>Compute</h3>
-        <p>fhedara runs the model or query directly on ciphertext — no decryption step.</p>
+
+      <div class="fcard reveal">
+        <div class="fcard-arrow">↗</div>
+        <h3>Data exploration &amp; processing</h3>
+        <ul>
+          <li><strong>Cohort building:</strong> AI-assisted query interface (SQL and SPARQL), integrated with standard terminologies (ATC, ICD-10, LOINC, SNOMED).</li>
+          <li><strong>Sandboxing:</strong> synthetic data via the MST algorithm for early analysis.</li>
+          <li><strong>Pre-configured requests:</strong> aggregation, descriptive statistics, hypothesis testing, survival analysis, regression, GWAS.</li>
+          <li><strong>Custom workflows</strong> via the Python SDK.</li>
+          <li><strong>Advanced filtering</strong> of patient data prior to analysis.</li>
+        </ul>
       </div>
-      <div class="step">
-        <span class="step-n">STEP 03</span>
-        <h3>Decrypt</h3>
-        <p>Only the authorized party decrypts the result. Nobody else ever sees it.</p>
+
+      <div class="fcard reveal">
+        <div class="fcard-arrow">↗</div>
+        <h3>Security &amp; advanced cryptography</h3>
+        <ul>
+          <li><strong>Federated architecture:</strong> end-to-end encrypted analysis.</li>
+          <li><strong>Multiparty homomorphic encryption:</strong> post-quantum protocols.</li>
+          <li><strong>Differential privacy:</strong> protection against re-identification.</li>
+          <li><strong>Fine-grained access rights and permissions.</strong></li>
+          <li><strong>Protocol approval / refusal</strong> management.</li>
+          <li><strong>Request limitation and auditable logs.</strong></li>
+          <li><strong>On-premise, private cloud, or public cloud deployment.</strong></li>
+          <li><strong>ISO 27001 and GDPR compliance.</strong></li>
+        </ul>
       </div>
     </div>
-    <p class="steps-caption reveal">THE COMPUTATION IS REAL. THE EXPOSURE IS ZERO.</p>
   </div>
 </section>
 
-<!-- SOLUTIONS -->
-<section class="section" id="solutions">
+<!-- ============ AI BANNER ============ -->
+<section class="ai-banner" id="ai">
   <div class="container">
-    <span class="eyebrow reveal">Solutions</span>
-    <h2 class="reveal" style="font-size:clamp(1.6rem,3.2vw,2.3rem)">Three product lines. One guarantee.</h2>
-    <div class="sol-grid reveal">
-      <a href="private-ai.html" class="sol">
-        <h3>fhedara <span>Private AI</span></h3>
-        <p>Encrypted inference on models and data you can't see. LLMs, computer vision, and risk models — running on ciphertext.</p>
-        <div class="who">FOR: AI/ML TEAMS IN REGULATED INDUSTRIES</div>
-        <span class="sol-link">Explore Private AI →</span>
-      </a>
-      <a href="compute.html" class="sol">
-        <h3>fhedara <span>Compute</span></h3>
-        <p>The FHE runtime — CKKS and TFHE engines, C++/CUDA acceleration, and SDKs for building your own encrypted pipelines.</p>
-        <div class="who">FOR: DEVELOPERS &amp; PLATFORM ENGINEERS</div>
-        <span class="sol-link">Explore Compute →</span>
-      </a>
-      <a href="clean-room.html" class="sol">
-        <h3>fhedara <span>Clean Room</span></h3>
-        <p>Multi-party encrypted analytics and joins across organizations — without either side revealing its data.</p>
-        <div class="who">FOR: DATA PARTNERSHIPS &amp; RESEARCH CONSORTIA</div>
-        <span class="sol-link">Explore Clean Room →</span>
-      </a>
+    <span class="label reveal">Responsible AI</span>
+    <h2 class="reveal">Responsible Artificial Intelligence at the service of research</h2>
+    <ul class="reveal">
+      <li><strong>Run and train your algorithms</strong> on federated data without exposing them.</li>
+      <li><strong>AI-assisted cohort builder</strong> to simplify patient filtering and cohort search.</li>
+      <li><strong>Retrieval-Augmented Generation (RAG)</strong> to customize large models with your specialized data, without compromising security.</li>
+      <li><strong>High-performance sandbox:</strong> MST algorithms to generate realistic synthetic data while maintaining diversity and consistency, with privacy guarantees.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MAAS ============ -->
+<section class="section maas" id="maas">
+  <div class="container">
+    <div class="maas-grid">
+      <div class="maas-content reveal">
+        <span class="label">Model-as-a-Service</span>
+        <h2>Streamline secure<br><em>algorithm sharing</em></h2>
+        <p class="lead">fhedara revolutionizes the use of artificial intelligence in research by offering a Model-as-a-Service approach — allowing researchers to run AI models on encrypted data without ever exposing it.</p>
+
+        <div class="maas-list">
+          <div class="maas-item">
+            <span class="maas-num">01</span>
+            <div class="maas-item-text"><strong>Data protection:</strong> data is always encrypted and never disclosed.</div>
+          </div>
+          <div class="maas-item">
+            <span class="maas-num">02</span>
+            <div class="maas-item-text"><strong>Intellectual property preservation:</strong> AI providers can offer models without disclosing their underlying algorithms.</div>
+          </div>
+          <div class="maas-item">
+            <span class="maas-num">03</span>
+            <div class="maas-item-text"><strong>Interoperability and flexibility:</strong> compatible with multiple secure cloud environments and existing AI models.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="maas-visual reveal">
+        <div class="maas-flow">
+          <div class="maas-node">
+            <div class="maas-node-icon">🗄️</div>
+            <div>
+              <div class="maas-node-title">Data owner</div>
+              <div class="maas-node-sub">Encrypts locally · holds keys</div>
+            </div>
+          </div>
+          <div class="maas-connector"></div>
+          <div class="maas-node">
+            <div class="maas-node-icon">🔒</div>
+            <div>
+              <div class="maas-node-title">fhedara compute</div>
+              <div class="maas-node-sub">Runs model on ciphertext</div>
+            </div>
+          </div>
+          <div class="maas-connector"></div>
+          <div class="maas-node">
+            <div class="maas-node-icon">🧠</div>
+            <div>
+              <div class="maas-node-title">Model provider</div>
+              <div class="maas-node-sub">Algorithm never disclosed</div>
+            </div>
+          </div>
+          <div class="maas-connector"></div>
+          <div class="maas-node">
+            <div class="maas-node-icon">✓</div>
+            <div>
+              <div class="maas-node-title">Authorized result</div>
+              <div class="maas-node-sub">Decrypted only where permitted</div>
+            </div>
+          </div>
+        </div>
+        <span class="maas-badge">Zero plaintext exposure</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CAPABILITY MATRIX -->
-<section class="section" id="capabilities">
+<!-- ============ COMMITMENT ============ -->
+<section class="section commitment" id="commitment">
   <div class="container">
-    <span class="eyebrow reveal">Capabilities</span>
-    <h2 class="reveal" style="font-size:clamp(1.6rem,3.2vw,2.3rem)">What actually runs encrypted.</h2>
-    <div class="table-wrap reveal">
-      <table>
-        <thead>
-          <tr><th>Capability</th><th>fhedara</th><th>Typical alternative</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Encrypted inference</td><td><span class="ok">Yes</span></td><td><span class="no">Requires plaintext</span></td></tr>
-          <tr><td>Encrypted search &amp; SQL</td><td><span class="ok">Yes</span></td><td><span class="warn">Trusted third party</span></td></tr>
-          <tr><td>Cross-party joins</td><td><span class="ok">Yes</span></td><td><span class="no">Centralization</span></td></tr>
-          <tr><td>Training on ciphertext</td><td><span class="warn">Limited depth</span></td><td><span class="no">Not supported</span></td></tr>
-          <tr><td>No plaintext at rest</td><td><span class="ok">Yes</span></td><td><span class="no">No</span></td></tr>
-          <tr><td>No plaintext in use</td><td><span class="ok">Yes</span></td><td><span class="warn">Enclave-based only</span></td></tr>
-          <tr><td>Air-gapped deployment</td><td><span class="ok">Yes</span></td><td><span class="no">No</span></td></tr>
-        </tbody>
-      </table>
+    <div class="commitment-head reveal">
+      <span class="label">Our commitment</span>
+      <h2>No limits. No compromises.<br><em>Just groundbreaking insights.</em></h2>
+      <p class="lead">Fast-track your studies, boost research potential, and gain strategic insights — all without sacrificing data privacy.</p>
+    </div>
+
+    <div class="commit-grid">
+      <div class="commit-card reveal">
+        <div class="commit-icon">⚡</div>
+        <h3>Start your studies with one click</h3>
+        <p>Multi-site cohort creation, preconfigured analyses, and semi-automatic data structuring.</p>
+      </div>
+      <div class="commit-card reveal">
+        <div class="commit-icon">🌐</div>
+        <h3>Multiply your research opportunities</h3>
+        <p>Easily access international studies while securing your data.</p>
+      </div>
+      <div class="commit-card reveal">
+        <div class="commit-icon">📊</div>
+        <h3>Leverage more data, securely</h3>
+        <p>Enrich your studies by leveraging multiple data sources while guaranteeing privacy and compliance.</p>
+      </div>
+      <div class="commit-card reveal">
+        <div class="commit-icon">🤝</div>
+        <h3>Participate in medical innovation</h3>
+        <p>Streamlined secure collaborations between laboratories and healthcare institutions.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- USE CASES -->
-<section class="section" id="use-cases">
-  <div class="container">
-    <span class="eyebrow reveal">Use cases</span>
-    <h2 class="reveal" style="font-size:clamp(1.6rem,3.2vw,2.3rem)">Where encrypted compute changes the answer.</h2>
-    <div class="uc-grid reveal">
-      <div class="uc"><h3>Healthcare</h3><p>Run diagnostic models across hospitals without moving patient records.</p></div>
-      <div class="uc"><h3>Financial crime</h3><p>Cross-bank AML screening without sharing customer data.</p></div>
-      <div class="uc"><h3>Defense &amp; intelligence</h3><p>Analyze classified data across coalition partners.</p></div>
-      <div class="uc"><h3>Cross-border research</h3><p>Joint analytics where data can't leave the jurisdiction.</p></div>
-      <div class="uc"><h3>SaaS collaboration</h3><p>Let customers compute on your data without you seeing theirs.</p></div>
-      <div class="uc"><h3>Data monetization</h3><p>Sell insight from sensitive data without transferring the data itself.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- SECURITY -->
-<section class="section security" id="security">
-  <div class="container">
-    <span class="eyebrow reveal">Security</span>
-    <h2 class="reveal" style="font-size:clamp(1.6rem,3.2vw,2.3rem)">A cryptographic guarantee,<br>not a policy promise.</h2>
-    <div class="sec-list reveal">
-      <div class="sec-item"><span>Plaintext never exists on our infrastructure</span></div>
-      <div class="sec-item"><span>Keys stay with the data owner</span></div>
-      <div class="sec-item"><span>Verifiable audit trail for every computation</span></div>
-      <div class="sec-item"><span>No trusted third party required</span></div>
-      <div class="sec-item"><span>Deployable air-gapped</span></div>
-      <div class="sec-item"><span>Open, inspectable cryptographic primitives</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- COMPANY -->
-<section class="section" id="company">
-  <div class="container">
-    <span class="eyebrow reveal">Company</span>
-    <h2 class="reveal" style="font-size:clamp(1.6rem,3.2vw,2.3rem)">We think the trade-off is over.</h2>
-    <p class="lead reveal" style="margin-top:22px">For decades, the only way to get value from data was to move it somewhere you could see it. That assumption shaped the entire data economy — and it's now the single biggest obstacle to AI adoption in regulated industries. fhedara exists to remove it.</p>
-    <div class="grid grid-3 reveal" style="margin-top:44px">
-      <div class="card"><h3>Cryptography first</h3><p>Our engineering starts from provable guarantees, not policy controls.</p></div>
-      <div class="card"><h3>Deployment neutral</h3><p>Run it in your cloud, your datacenter, or a network with no internet connection.</p></div>
-      <div class="card"><h3>Interoperable</h3><p>Open primitives and standard schemes so you're never locked in.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="section">
+<!-- ============ CTA ============ -->
+<section class="section" id="demo">
   <div class="container">
     <div class="cta-band reveal">
       <h2>See it run on data you can't see.</h2>
-      <p class="lead" style="max-width:52ch">Book a 30-minute technical session. Bring a use case — we'll show you the encrypted equivalent running live.</p>
+      <p>Book a 30-minute technical session. Bring a use case — we'll show you the encrypted equivalent running live.</p>
       <div class="hero-cta">
-        <a href="contact.html" class="btn btn-primary">Book a technical demo</a>
-        <a href="contact.html" class="btn btn-ghost">Download architecture brief</a>
+        <a href="#" class="btn btn-white">Request a demo</a>
+        <a href="#" class="btn btn-outline" style="border-color:rgba(255,255,255,.3);color:#fff">Download architecture brief</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ============ FOOTER ============ -->
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="index.html" class="logo">fhe<span>dara</span></a>
+        <a href="#" class="logo">fhe<span>dara</span></a>
         <p class="footer-blurb">Privacy-preserving compute for data that can't be accessed, moved, or shared.</p>
       </div>
       <div>
-        <h4>Solutions</h4>
+        <h4>Platform</h4>
         <ul>
-          <li><a href="private-ai.html">Private AI</a></li>
-          <li><a href="compute.html">Compute</a></li>
-          <li><a href="clean-room.html">Clean Room</a></li>
+          <li><a href="#platform">Federated compute space</a></li>
+          <li><a href="#features">Advanced features</a></li>
+          <li><a href="#ai">Responsible AI</a></li>
+          <li><a href="#maas">Model-as-a-Service</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="#company">About</a></li>
-          <li><a href="#security">Security</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#commitment">Why fhedara</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
         </ul>
       </div>
       <div>
         <h4>Resources</h4>
         <ul>
-          <li><a href="#capabilities">Capabilities</a></li>
-          <li><a href="#use-cases">Use cases</a></li>
-          <li><a href="#how">How it works</a></li>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Architecture brief</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Blog</a></li>
         </ul>
       </div>
     </div>
